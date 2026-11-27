@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoltKart Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/chat.js" defer></script>
+</head>
+<body>
+  <header>
+    <div>
+      <span class="brand">VoltKart</span>
+      <span class="product">Assistant</span>
+    </div>
+    <a id="export-chat" class="export" href="/api/export?chat_id=1">
+      Download chat PDF
+    </a>
+  </header>
+
+  <main>
+    <aside>
+      <nav aria-labelledby="chats-heading">
+        <h2 id="chats-heading">Chats</h2>
+        <button id="new-chat" type="button">New chat</button>
+        <ul id="chat-list" aria-label="Saved chats"></ul>
+        <button id="delete-chat" type="button">Delete current chat</button>
+      </nav>
+
+      <h2>Sources</h2>
+      <form id="upload">
+        <label for="files">CSV, PDF, DOCX, TXT or Markdown</label>
+        <input
+          id="files"
+          type="file"
+          multiple
+          accept=".csv,.pdf,.docx,.txt,.md"
+          required
+        >
+        <button type="submit">Upload files</button>
+      </form>
+      <p id="upload-status" role="status"></p>
+      <ul id="source-list"></ul>
+    </aside>
+
+    <section class="chat" aria-label="Conversation">
+      <div id="messages" aria-live="polite"></div>
+
+      <form id="ask">
+        <label for="question">Ask about your sources</label>
+        <div class="compose">
+          <textarea
+            id="question"
+            rows="2"
+            maxlength="4000"
+            placeholder="Type a question"
+            required
+          ></textarea>
+          <button type="submit">Send</button>
+        </div>
+
+        <label class="web-search-toggle" for="web-search">
+          <input id="web-search" type="checkbox">
+          Search the web
+        </label>
+
+        <p id="chat-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>
